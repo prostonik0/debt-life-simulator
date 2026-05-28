@@ -1,0 +1,20 @@
+{
+  "name": "debt-life-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A dark minimalist 2D idle/clicker financial survival MVP for Android packaging.",
+  "scripts": {
+    "verify": "node scripts/verify.js",
+    "serve": "npx http-server www -p 5173 -c-1",
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@capacitor/android": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest",
+    "http-server": "latest"
+  }
+}

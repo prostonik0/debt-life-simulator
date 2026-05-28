@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Debt Life Simulator icon">
+  <rect width="512" height="512" rx="86" fill="#08090d"/>
+  <rect x="76" y="66" width="360" height="380" rx="34" fill="#111218" stroke="#303743" stroke-width="16"/>
+  <path d="M170 122h154l58 61v207H170z" fill="#181c24" stroke="#737d88" stroke-width="15"/>
+  <path d="M324 122v66h58" fill="none" stroke="#737d88" stroke-width="15"/>
+  <path d="M206 236h119M206 288h96M206 340h132" stroke="#e9edf0" stroke-width="24" stroke-linecap="round"/>
+  <path d="M116 408c74-64 132-64 207-8 29 21 59 23 94 7" fill="none" stroke="#ff5b66" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="138" cy="130" r="25" fill="#5fe08a"/>
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "Debt Life Simulator",
+  "short_name": "Debt Life",
+  "description": "A dark minimalist financial survival clicker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

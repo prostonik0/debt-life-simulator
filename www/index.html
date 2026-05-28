@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08090d" />
+    <title></title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true">
+      <img src="assets/city.svg" alt="" />
+    </div>
+
+    <main id="app" class="app-shell">
+      <section id="menuScreen" class="screen screen-active" aria-labelledby="gameTitle">
+        <header class="menu-hero">
+          <img class="game-mark" src="assets/logo.svg" alt="" />
+          <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+          <h1 id="gameTitle" data-i18n="app.title"></h1>
+          <p class="tagline" data-i18n="hero.tagline"></p>
+        </header>
+
+        <div class="menu-controls">
+          <label class="language-control" for="languageSelect">
+            <span data-i18n="settings.language"></span>
+            <select
+              id="languageSelect"
+              data-i18n-aria-label="settings.languageAria"
+              aria-label=""
+            ></select>
+          </label>
+        </div>
+
+        <button
+          id="resumeBtn"
+          class="button button-primary wide hidden"
+          type="button"
+          data-i18n="menu.resume"
+        ></button>
+
+        <div class="section-title" data-i18n="menu.chooseLife"></div>
+        <div class="lifestyle-grid" data-i18n-aria-label="menu.lifeAria" aria-label="">
+          <button class="lifestyle-card" type="button" data-lifestyle="factory">
+            <span class="card-name" data-i18n="lifestyle.factory.name"></span>
+            <span class="card-flavor" data-i18n="lifestyle.factory.flavor"></span>
+            <span class="card-row">
+              <span data-i18n="ui.income"></span>
+              <strong data-i18n="income.steady"></strong>
+            </span>
+            <span class="card-row">
+              <span data-i18n="ui.risk"></span>
+              <strong data-i18n="risk.low"></strong>
+            </span>
+          </button>
+
+          <button class="lifestyle-card" type="button" data-lifestyle="freelancer">
+            <span class="card-name" data-i18n="lifestyle.freelancer.name"></span>
+            <span class="card-flavor" data-i18n="lifestyle.freelancer.flavor"></span>
+            <span class="card-row">
+              <span data-i18n="ui.income"></span>
+              <strong data-i18n="income.uneven"></strong>
+            </span>
+            <span class="card-row">
+              <span data-i18n="ui.risk"></span>
+              <strong data-i18n="risk.medium"></strong>
+            </span>
+          </button>
+
+          <button class="lifestyle-card high-risk" type="button" data-lifestyle="illegal">
+            <span class="card-name" data-i18n="lifestyle.illegal.name"></span>
+            <span class="card-flavor" data-i18n="lifestyle.illegal.flavor"></span>
+            <span class="card-row">
+              <span data-i18n="ui.income"></span>
+              <strong data-i18n="income.high"></strong>
+            </span>
+            <span class="card-row">
+              <span data-i18n="ui.risk"></span>
+              <strong data-i18n="risk.extreme"></strong>
+            </span>
+          </button>
+
+          <button class="lifestyle-card" type="button" data-lifestyle="student">
+            <span class="card-name" data-i18n="lifestyle.student.name"></span>
+            <span class="card-flavor" data-i18n="lifestyle.student.flavor"></span>
+            <span class="card-row">
+              <span data-i18n="ui.income"></span>
+              <strong data-i18n="income.low"></strong>
+            </span>
+            <span class="card-row">
+              <span data-i18n="ui.risk"></span>
+              <strong data-i18n="risk.strained"></strong>
+            </span>
+          </button>
+        </div>
+
+        <p class="menu-note" data-i18n="menu.note"></p>
+      </section>
+
+      <section id="gameScreen" class="screen" aria-labelledby="runTitle">
+        <header class="topbar">
+          <div>
+            <p id="lifeLabel" class="eyebrow"></p>
+            <h2 id="runTitle">
+              <span data-i18n="game.day"></span>
+              <span id="dayValue">1</span>
+            </h2>
+          </div>
+          <div class="top-actions">
+            <button
+              id="soundBtn"
+              class="icon-button"
+              type="button"
+              data-i18n-aria-label="controls.soundAria"
+              aria-label=""
+            ></button>
+            <button
+              id="saveBtn"
+              class="icon-button"
+              type="button"
+              data-i18n="controls.save"
+              data-i18n-aria-label="controls.saveAria"
+              aria-label=""
+            ></button>
+            <button
+              id="menuBtn"
+              class="icon-button"
+              type="button"
+              data-i18n="controls.menu"
+              data-i18n-aria-label="controls.menuAria"
+              aria-label=""
+            ></button>
+          </div>
+        </header>
+
+        <section class="status-grid" data-i18n-aria-label="aria.runStatus" aria-label="">
+          <article class="stat-panel money-panel">
+            <span class="stat-label" data-i18n="stats.money"></span>
+            <strong id="moneyValue">$0</strong>
+            <small id="incomeValue"></small>
+          </article>
+
+          <article class="stat-panel debt-panel">
+            <span class="stat-label" data-i18n="stats.debt"></span>
+            <strong id="debtValue">$0</strong>
+            <small id="debtGrowthValue"></small>
+          </article>
+
+          <article class="stat-panel stress-panel">
+            <span class="stat-label" data-i18n="stats.stress"></span>
+            <strong><span id="stressValue">0</span>%</strong>
+            <div class="stress-track" aria-hidden="true">
+              <div id="stressFill" class="stress-fill"></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="pressure-strip" data-i18n-aria-label="aria.pressure" aria-label="">
+          <div>
+            <span data-i18n="stats.eventRisk"></span>
+            <strong id="eventRiskValue">0%</strong>
+          </div>
+          <div>
+            <span data-i18n="stats.incomeLevel"></span>
+            <strong id="incomeLevelValue">1</strong>
+          </div>
+          <div>
+            <span data-i18n="stats.paid"></span>
+            <strong id="paidValue">$0</strong>
+          </div>
+        </section>
+
+        <section class="actions" data-i18n-aria-label="aria.actions" aria-label="">
+          <button id="workBtn" class="button action-button" type="button">
+            <span data-i18n="actions.work"></span>
+            <small id="workHint">+$0</small>
+          </button>
+
+          <button id="sideJobBtn" class="button action-button" type="button">
+            <span data-i18n="actions.sideJob"></span>
+            <small id="sideJobHint">+$0</small>
+          </button>
+
+          <button id="payDebtBtn" class="button action-button danger-action" type="button">
+            <span data-i18n="actions.payDebt"></span>
+            <small id="payDebtHint">$100</small>
+          </button>
+
+          <button id="upgradeBtn" class="button action-button upgrade-action" type="button">
+            <span data-i18n="actions.upgrade"></span>
+            <small id="upgradeHint">$0</small>
+          </button>
+        </section>
+
+        <section class="log-panel" data-i18n-aria-label="aria.log" aria-label="">
+          <h3 data-i18n="log.title"></h3>
+          <ol id="eventLog"></ol>
+        </section>
+      </section>
+    </main>
+
+    <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+    <div id="eventModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-dialog">
+        <p id="modalTone" class="eyebrow"></p>
+        <h2 id="modalTitle"></h2>
+        <p id="modalBody"></p>
+        <div id="modalActions" class="modal-actions"></div>
+      </div>
+    </div>
+
+    <div id="endOverlay" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <div class="modal-dialog end-dialog">
+        <p id="endTone" class="eyebrow"></p>
+        <h2 id="endTitle"></h2>
+        <p id="endBody"></p>
+        <button
+          id="restartBtn"
+          class="button button-primary wide"
+          type="button"
+          data-i18n="modal.backToMenu"
+        ></button>
+      </div>
+    </div>
+
+    <script src="src/game.js"></script>
+  </body>
+</html>
